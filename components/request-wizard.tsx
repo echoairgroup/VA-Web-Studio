@@ -172,11 +172,16 @@ export function RequestWizard() {
 
   const progress = useMemo(() => ((step + 1) / steps.length) * 100, [step]);
 
-  function update<K extends keyof ProjectRequestPayload>(section: K, field: keyof ProjectRequestPayload[K], value: unknown) {
-    setData((current) => ({
-      ...current,
-      [section]: { ...current[section], [field]: value },
-    }) as ProjectRequestPayload);
+  type EditableSection = "airline" | "current" | "goals" | "brand" | "accounts" | "backend" | "assets" | "hosting" | "plan" | "contact";
+
+  function update<K extends EditableSection>(section: K, field: keyof ProjectRequestPayload[K], value: unknown) {
+    setData((current) => {
+      const sectionState = current[section] as Record<string, unknown>;
+      return {
+        ...current,
+        [section]: { ...sectionState, [field]: value },
+      } as ProjectRequestPayload;
+    });
   }
 
   function validateStep() {
