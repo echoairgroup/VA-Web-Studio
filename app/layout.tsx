@@ -3,6 +3,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteChrome } from "@/components/site-chrome";
 import "./globals.css";
+import "./readability.css";
 
 export const metadata: Metadata = {
   title: { default: "VA Web Studio — Websites for virtual airlines", template: "%s | VA Web Studio" },
