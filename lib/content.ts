@@ -1,6 +1,7 @@
 export const navigation = [
   { href: "/work", label: "Selected work" },
   { href: "/services", label: "What I build" },
+  { href: "/platform-preview", label: "Platform preview" },
   { href: "/process", label: "Process" },
   { href: "/about", label: "About" },
 ];
@@ -42,4 +43,21 @@ export const portfolioProject = {
   url: "https://echoairgroup.github.io/",
   features: ["Airline identity and public information", "Fleet and route presentation", "Route Centre and operational tools", "Pilot-facing website areas"],
   note: "This is the developer's own airline project, not a client commission. The live website is the best place to inspect its current state.",
+};
+
+export const conceptProject = {
+  name: "Arclight Virtual Airways",
+  category: "Independent design concept",
+  year: "2026",
+  description: "A separately built fictional virtual airline website, created to demonstrate how a distinctive airline identity can carry through a complete multi-page digital experience.",
+  details: "Arclight is a fictional portfolio concept rather than a client airline. It was designed and built as a separate website, with its own visual identity, fleet and destination pages, a pilot-centre concept and a clear onboarding journey. Its sample airline information is illustrative and it does not operate real-world flights.",
+  url: "https://arclight-virtual-airways.vercel.app/?x-vercel-protection-bypass=zUjUMtAVY5CW77GOZJrmBMQW1pj9vZag",
+  features: [
+    "Distinctive visual identity and responsive page system",
+    "Fleet catalogue with working search and category filters",
+    "Destination directory with route search",
+    "Pilot-centre interface concept",
+    "Recruitment and onboarding information pages",
+  ],
+  note: "Fictional design and development concept. It is not a real airline, client commission or operational booking platform.",
 };
