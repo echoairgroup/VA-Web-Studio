@@ -44,3 +44,14 @@ Never expose SUPABASE_SECRET_KEY or SUPABASE_SERVICE_ROLE_KEY in browser code or
 ## Project status
 
 The repository contains the first implementation of the public website, request wizard, administrator dashboard, request brief export and Supabase migration. External services still require the account configuration described above. A production build and live integration test must be run after dependencies and Supabase credentials are available.
+
+## Portfolio and interactive preview
+
+- `/work` distinguishes the live Echo Air Group project from the fictional Arclight Virtual Airways design concept.
+- `/work/arclight` explains the Arclight project and its fictional status.
+- `/platform-preview` contains an interactive, browser-only demonstration of pilot, flight-planning and operations interfaces. It uses explicitly labelled illustrative data and does not create bookings or connect to a live airline.
+- The project enquiry wizard can optionally save text answers in the current browser tab's session storage. This is opt-in, attachments are not included, and nothing is submitted until the visitor sends the request.
+
+## Preview environment
+
+The growth-preview branch is intended for review before merging. Set `NEXT_PUBLIC_SITE_URL` for the preview deployment so that the generated sitemap contains canonical preview URLs. Do not copy production Supabase secrets into preview unless a separate preview database has been deliberately created and secured.
