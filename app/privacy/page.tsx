@@ -18,7 +18,7 @@ export default function PrivacyPage() {
       </section>
       <section className="section section--paper">
         <div className="container legal-copy">
-          <p className="small-note">Last updated: 28 December 2026. This notice must be reviewed and completed with the operator's final contact details and hosting-region information before the site is opened to public submissions.</p>
+          <p className="small-note">Last updated: 29 December 2026. This notice must be reviewed and completed with the operator's final contact details and hosting-region information before the site is opened to public submissions.</p>
           <h2>1. Who operates this website?</h2>
           <p>VA Web Studio is an independent web-development practice operated by the developer introduced on the About page. The operator is responsible for the project information submitted through this website.</p>
           <h2>2. What information is collected?</h2>
