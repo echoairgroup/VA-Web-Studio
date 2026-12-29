@@ -124,7 +124,8 @@ export default function HomePage() {
           <div className="concept-intro__mark" aria-hidden="true"><span>ALV</span><small>DESIGN STUDY / 02</small><i>✳</i></div>
         </div>
       </section>
-\n      <section className="section section--navy">
+
+      <section className="section section--navy">
         <div className="container">
           <SectionHeading eyebrow="How it works" title="A clear route from idea to launch." text="No vague promises or surprise scope. We begin with your requirements, agree what is being built, then work through design, development and testing." dark />
           <div className="process-preview">
