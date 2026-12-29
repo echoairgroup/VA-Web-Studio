@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { Children, cloneElement, isValidElement, useId, useMemo, useState, type ChangeEvent, type FormEvent, type ReactElement, type ReactNode } from "react";
-import type { ProjectRequestPayload } from "@/lib/validation";
+import { Children, cloneElement, isValidElement, useEffect, useId, useMemo, useRef, useState, type ChangeEvent, type FormEvent, type ReactElement, type ReactNode } from "react";
+import { projectRequestSchema, type ProjectRequestPayload } from "@/lib/validation";
+
+const DRAFT_STORAGE_KEY = "va-web-studio:project-request-draft:v1";
 
 const steps = [
   "Airline details",
@@ -169,6 +171,51 @@ export function RequestWizard() {
   const [notice, setNotice] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState<{ code: string; emailStatus: string; attachmentsSaved: boolean } | null>(null);
+  const [rememberDraft, setRememberDraft] = useState(false);
+  const [draftStatus, setDraftStatus] = useState("");
+  const draftRestoreHandled = useRef(false);
+
+  useEffect(() => {
+    if (!rememberDraft) return;
+
+    try {
+      if (!draftRestoreHandled.current) {
+        draftRestoreHandled.current = true;
+        const saved = sessionStorage.getItem(DRAFT_STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved) as { version?: number; step?: number; data?: unknown };
+          const validated = parsed.version === 1 ? projectRequestSchema.safeParse(parsed.data) : null;
+          if (validated?.success) {
+            setData(validated.data);
+            setStep(Number.isInteger(parsed.step) ? Math.min(Math.max(parsed.step as number, 0), steps.length - 1) : 0);
+            setDraftStatus("Your saved draft was restored in this browser tab.");
+            return;
+          }
+          sessionStorage.removeItem(DRAFT_STORAGE_KEY);
+        }
+      }
+
+      sessionStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify({ version: 1, step, data }));
+      setDraftStatus("Draft saved in this browser tab.");
+    } catch {
+      setDraftStatus("Browser tab storage is unavailable. Your progress will remain only while this page stays open.");
+    }
+  }, [rememberDraft, data, step]);
+
+  function handleRememberDraft(enabled: boolean) {
+    if (!enabled) {
+      try {
+        sessionStorage.removeItem(DRAFT_STORAGE_KEY);
+      } catch {
+        // Storage may be disabled by the browser.
+      }
+      draftRestoreHandled.current = false;
+      setDraftStatus("The saved draft was cleared from this browser tab.");
+    } else {
+      draftRestoreHandled.current = false;
+    }
+    setRememberDraft(enabled);
+  }
 
   const progress = useMemo(() => ((step + 1) / steps.length) * 100, [step]);
 
@@ -261,6 +308,12 @@ export function RequestWizard() {
         throw new Error(result.error || "The request could not be submitted. Please try again.");
       }
 
+      try {
+        sessionStorage.removeItem(DRAFT_STORAGE_KEY);
+      } catch {
+        // The submitted request is already confirmed; draft cleanup is best-effort.
+      }
+      setRememberDraft(false);
       setSuccess({
         code: result.requestCode || "Received",
         emailStatus: result.emailStatus || "not_configured",
@@ -310,7 +363,15 @@ export function RequestWizard() {
             </li>
           ))}
         </ol>
-        <div className="wizard-sidebar__foot"><span className="mono">PRIVATE PROJECT ENQUIRY</span><small>Your answers are used to review the project and prepare a development brief.</small></div>
+        <div className="wizard-sidebar__foot">
+          <span className="mono">PRIVATE PROJECT ENQUIRY</span>
+          <small>Your answers are used to review the project and prepare a development brief.</small>
+          <label className="draft-save-option">
+            <input type="checkbox" checked={rememberDraft} onChange={(event) => handleRememberDraft(event.target.checked)} />
+            <span><strong>Remember progress in this tab</strong><small>Optional. When enabled, text answers are kept in this browser tab only. They are not sent until you submit. Attachments must be selected again after a reload.</small></span>
+          </label>
+          {draftStatus && <small className="draft-save-status" role="status">{draftStatus}</small>}
+        </div>
       </div>
 
       <div className="wizard-main">
