@@ -109,6 +109,22 @@ export default function HomePage() {
         </div>
       </section>
 
+
+      <section className="section section--paper concept-intro">
+        <div className="container concept-intro__inner">
+          <div>
+            <span className="eyebrow">A second perspective · Arclight</span>
+            <h2>See what a complete airline identity can become.</h2>
+            <p>Arclight Virtual Airways is a separately built fictional concept. Explore its full website, then try the interactive platform preview to see how pilot and operations interfaces can work.</p>
+            <div className="concept-intro__actions">
+              <Link className="button button--outline" href="/work/arclight">Explore the concept <span aria-hidden="true">↗</span></Link>
+              <Link className="text-link" href="/platform-preview">Try the platform preview <span aria-hidden="true">→</span></Link>
+            </div>
+          </div>
+          <div className="concept-intro__mark" aria-hidden="true"><span>ALV</span><small>DESIGN STUDY / 02</small><i>✳</i></div>
+        </div>
+      </section>
+
       <section className="section section--navy">
         <div className="container">
           <SectionHeading eyebrow="How it works" title="A clear route from idea to launch." text="No vague promises or surprise scope. We begin with your requirements, agree what is being built, then work through design, development and testing." dark />

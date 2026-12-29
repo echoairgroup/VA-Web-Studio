@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
+import styles from "./brand-panel.module.css";
 import { portfolioProject } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -14,6 +16,16 @@ export default function EchoAirGroupCaseStudy() {
         <div className="container">
           <Link href="/work" className="back-link">← Back to selected work</Link>
           <span className="eyebrow">Case study · Owner-built project</span>
+          <div className={styles.logoPanel}>
+            <Image
+              className={styles.logo}
+              src="/echo-air-group-logo.svg"
+              alt="Echo Air Group logo"
+              width={520}
+              height={120}
+              priority
+            />
+          </div>
           <h1>{portfolioProject.name}<br /><em>My own virtual airline.</em></h1>
           <p>{portfolioProject.description}</p>
           <a className="button button--primary" href={portfolioProject.url} target="_blank" rel="noreferrer">Visit the live website <span aria-hidden="true">↗</span></a>
