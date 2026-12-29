@@ -1,0 +1,242 @@
+/* Readability and spacing refinements shared by every public page. */
+main,
+main * {
+  min-width: 0;
+}
+
+main h1,
+main h2,
+main h3,
+main h4 {
+  text-wrap: balance;
+  overflow-wrap: normal;
+}
+
+main p,
+main li,
+main dd {
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+.page-shell .page-hero h1 {
+  max-width: 18ch;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+
+.page-shell .page-hero p {
+  max-width: 66ch;
+  line-height: 1.85;
+}
+
+.page-shell .section {
+  padding-block: clamp(64px, 8vw, 108px);
+}
+
+.page-shell .section-heading {
+  margin-bottom: clamp(30px, 4vw, 48px);
+}
+
+.page-shell .section-heading h2 {
+  max-width: 20ch;
+  line-height: 1.16;
+  letter-spacing: -0.04em;
+}
+
+.page-shell .section-heading p {
+  max-width: 68ch;
+  line-height: 1.85;
+}
+
+.page-shell :is(
+  .about-page-copy,
+  .case-main,
+  .work-feature__copy,
+  .portfolio-card__copy,
+  .contact-intro,
+  .contact-note,
+  .process-page-intro,
+  .faq-page-layout aside,
+  .two-column-note,
+  .service-disclaimer,
+  .platform-preview-next
+) {
+  min-width: 0;
+}
+
+.page-shell :is(.about-page-copy, .case-main, .contact-intro, .contact-note, .process-page-intro) p {
+  max-width: 68ch;
+  margin-block: 0 1.15rem;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.page-shell :is(.about-page-copy, .case-main) h2 {
+  margin-block: 1.75rem .85rem;
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.page-shell :is(.about-page-copy, .case-main) .eyebrow + h2 {
+  margin-top: 1rem;
+}
+
+.page-shell .case-layout {
+  align-items: start;
+  gap: clamp(36px, 6vw, 88px);
+}
+
+.page-shell .case-aside {
+  align-self: start;
+  min-width: 0;
+}
+
+.page-shell .case-aside dl {
+  display: grid;
+  gap: 0;
+}
+
+.page-shell .case-aside dl > div {
+  display: grid;
+  grid-template-columns: minmax(88px, .7fr) minmax(0, 1fr);
+  gap: 12px;
+  padding-block: 13px;
+  border-bottom: 1px solid #d9ddda;
+}
+
+.page-shell .case-aside dd {
+  margin: 0;
+  line-height: 1.65;
+}
+
+.page-shell .feature-list {
+  display: grid;
+  gap: 12px;
+  margin-block: 1.25rem 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.page-shell .feature-list li {
+  line-height: 1.7;
+}
+
+.page-shell .service-row {
+  align-items: start;
+  gap: clamp(16px, 3vw, 32px);
+}
+
+.page-shell .service-row__main p,
+.page-shell .service-disclaimer p {
+  line-height: 1.85;
+}
+
+.page-shell .service-row li {
+  line-height: 1.65;
+}
+
+.page-shell .faq-item summary {
+  line-height: 1.55;
+}
+
+.page-shell .faq-item p {
+  max-width: 68ch;
+  margin-top: 12px;
+  line-height: 1.85;
+}
+
+.page-shell .faq-list--large .faq-item p {
+  margin-bottom: 22px;
+}
+
+.page-shell .portfolio-card__copy > p:not(.small-note),
+.page-shell .work-feature__copy > p:not(.small-note) {
+  max-width: 68ch;
+  line-height: 1.85;
+}
+
+.page-shell .portfolio-card__copy h2,
+.page-shell .work-feature__copy h2 {
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+
+.page-shell .closing-cta h2 {
+  max-width: 19ch;
+  margin-inline: auto;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+}
+
+.page-shell .closing-cta p {
+  max-width: 62ch;
+  margin-inline: auto;
+  line-height: 1.85;
+}
+
+.page-shell .platform-preview-next {
+  align-items: start;
+  gap: clamp(24px, 4vw, 45px);
+}
+
+.page-shell .platform-preview-next h2 {
+  max-width: 20ch;
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+}
+
+.page-shell .platform-preview-next p {
+  line-height: 1.85;
+}
+
+@media (max-width: 800px) {
+  .page-shell .section {
+    padding-block: 64px;
+  }
+
+  .page-shell .page-hero h1 {
+    max-width: 16ch;
+    font-size: clamp(38px, 8vw, 54px);
+  }
+
+  .page-shell .page-hero p {
+    max-width: 62ch;
+    font-size: 14px;
+  }
+
+  .page-shell .case-layout {
+    gap: 38px;
+  }
+}
+
+@media (max-width: 560px) {
+  .page-shell .section {
+    padding-block: 52px;
+  }
+
+  .page-shell .page-hero h1 {
+    font-size: clamp(35px, 10vw, 45px);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+  }
+
+  .page-shell .page-hero p,
+  .page-shell :is(.about-page-copy, .case-main, .contact-intro, .contact-note, .process-page-intro) p {
+    font-size: 13px;
+    line-height: 1.85;
+  }
+
+  .page-shell .case-aside dl > div {
+    grid-template-columns: minmax(82px, .65fr) minmax(0, 1fr);
+  }
+
+  .page-shell .platform-preview-next {
+    flex-direction: column;
+  }
+
+  .page-shell .faq-item summary {
+    align-items: flex-start;
+  }
+}
