@@ -1799,3 +1799,11 @@ h1 em, h2 em { color: var(--amber); font-style: normal; }
   .platform-demo__list-head { font-size: 5px; }
   .platform-demo__sample-tag { font-size: 5px; }
 }
+
+.draft-save-status {
+  display: block;
+  margin-top: 7px;
+  color: #647282;
+  font-size: 8px;
+  line-height: 1.5;
+}
